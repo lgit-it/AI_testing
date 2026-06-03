@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backoffice · Sondaggi Live</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app">
+    <div class="logo">📊</div>
+    <div>
+      <h1>Sondaggi Live · Backoffice</h1>
+      <div class="sub">Crea le domande, apri il sondaggio e mostra il QR alla platea</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Creazione sondaggio -->
+    <div class="card">
+      <h2>Nuovo sondaggio</h2>
+      <label for="question">Domanda</label>
+      <input type="text" id="question" placeholder="Es. Quale tecnologia preferisci?" />
+
+      <label>Risposte</label>
+      <div id="options"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost small" id="addOption" type="button">+ Aggiungi risposta</button>
+      </div>
+
+      <div class="error" id="createError"></div>
+      <div class="row" style="margin-top:14px">
+        <button id="createBtn" type="button">Crea sondaggio</button>
+      </div>
+    </div>
+
+    <!-- Sondaggio attivo selezionato -->
+    <div class="card" id="activeCard" style="display:none">
+      <div class="row">
+        <h2 id="activeQuestion" style="margin:0"></h2>
+        <span class="spacer"></span>
+        <span class="badge" id="activeStatus"></span>
+      </div>
+      <div class="meta muted" id="activeMeta" style="margin-top:6px"></div>
+
+      <div class="row" style="margin-top:16px">
+        <button class="ok" id="openBtn" type="button">▶ Apri sondaggio</button>
+        <button class="danger" id="closeBtn" type="button" style="display:none">⏹ Chiudi e mostra risultati</button>
+        <button class="ghost" id="reopenBtn" type="button" style="display:none">↺ Riapri</button>
+        <button class="ghost" id="presentBtn" type="button">🖥 Apri schermo presentazione</button>
+      </div>
+
+      <div id="qrSection" style="display:none; margin-top:20px">
+        <div class="qr-wrap">
+          <img id="qrImg" alt="QR code per votare" />
+          <p class="vote-url" id="voteUrl"></p>
+          <p class="muted">Inquadra il QR con lo smartphone per votare</p>
+        </div>
+      </div>
+
+      <div class="results" id="resultsSection" style="margin-top:18px"></div>
+    </div>
+
+    <!-- Elenco sondaggi -->
+    <div class="card">
+      <h2>I tuoi sondaggi</h2>
+      <div id="pollList"><p class="muted">Nessun sondaggio ancora.</p></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

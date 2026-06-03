@@ -1,0 +1,20 @@
+{
+  "name": "live-poll",
+  "version": "1.0.0",
+  "description": "Raccolta di sondaggi live durante eventi: backoffice presentatore, QR code per la platea, risultati con grafico.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5"
+  },
+  "license": "MIT"
+}
